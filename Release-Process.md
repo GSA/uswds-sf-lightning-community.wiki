@@ -46,6 +46,19 @@ example, any of the following should trigger a major version increment:
 
 ## Release process
 
+### Salesforce Package Workflow
+Creating a new package
+
+Version Name USWDS Lightning Community
+Version Number: Environment should auto-number
+Release Notes: https://github.com/GSA/uswds-sf-lightning-community/releases
+Post Install Instructions: https://github.com/GSA/uswds-sf-lightning-community
+Description: A US Web Design System Theme for Lightning Communities. https://designsystem.digital.gov/
+Package Requirements: 
+  - Communities or Customer Portals
+  - Lightning Community Template
+Once completed, click Upload
+
 ### Git workflow
 
 
