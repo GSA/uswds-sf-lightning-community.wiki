@@ -118,7 +118,7 @@ git checkout -b release-{{ version }} origin/develop
 - [ ] Select `Publish release`
 
 #### Merge `master` back into `develop`
-- [ ] Ensure that the `develop` branch is using the latest version
+- [ ] Ensure that the `develop` branch is using the latest version `git checkout develop` `git pull`
   - Note: if squashing commits, merge `release-{{ version }` into `develop`
 
 
