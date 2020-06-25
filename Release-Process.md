@@ -108,6 +108,15 @@ git checkout -b release-{{ version }} origin/develop
 - [ ] Have at least one team member approve the pull request
 - [ ] Once the pull request is approved, merge it into `master`.
 
+#### Create the release in GitHub
+
+- [ ] In [GitHub releases](https://github.com/GSA/uswds-sf-lightning-community/releases) select `Draft a new release`
+- [ ] Add the `tag`: `v{{ version }}`
+- [ ] Use `target`: `master`
+- [ ] Add release notes to the body
+- [ ] Have at least one team member review the release notes
+- [ ] Attach the `zip` binary you just created
+- [ ] Select `Publish release`
 
 ***
 
