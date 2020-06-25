@@ -115,7 +115,6 @@ git checkout -b release-{{ version }} origin/develop
 - [ ] Use `target`: `master`
 - [ ] Add release notes to the body
 - [ ] Have at least one team member review the release notes
-- [ ] Attach the `zip` binary you just created
 - [ ] Select `Publish release`
 
 ***
