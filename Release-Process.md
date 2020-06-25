@@ -46,13 +46,42 @@ example, any of the following should trigger a major version increment:
 
 ## Release process
 
-### Salesforce Package Workflow
-Versioning on Salesforce Unmanaged Packages follows a `major.minor` convention and does not support `patch`. As such, the version number listed in Salesforce should match the `major.minor` number in Github. If a `patch` has been applied, leave the version number as is.
+### Git workflow
+
+* We have two main branches that are never deleted:
+
+    * `master` always points to the latest release
+    * `develop` contains changes being prepped for a release
+
+* When introducing a change (feature, bug fix, etc.):
+
+    1. Branch off `develop`:
+
+        ```sh
+        git fetch origin
+        git checkout -b feature-foo origin/develop
+        ```
+
+    1. Name your branch pretty much anything except `master`, `develop`, or
+       with the `release-` or `hotfix-` prefix. Suggested prefixes include
+       `refactor-`, `feature-`, `docs-`, and `patch-`.
+
+- [ ] Remove `src/contentassets/` folder as the metadata is currently undeployable `rm -rf src/contentassets`
+- [ ] Update `package.xml` to remove `contentassets` types from package
+
+    1. File your pull request to merge into the `develop` branch.
+
+### Publishing a new release
+
+⚠️ In these docs, `{{ version }}` should always be replaced with the semantic version number, i.e. `1.2.1` ⚠️
+
+#### Salesforce Package Workflow
+Versioning on Salesforce Unmanaged Packages follows a `major.minor` convention and does not support `patch`. As such, the downloadable package available from Salesforce will stay current with the minor version released here in GitHub. 
 
 - [ ] Version Name: `USWDS Lightning Community`
 - [ ] Version Number: {see notes above}
 - [ ] Release Notes: `https://github.com/GSA/uswds-sf-lightning-community/releases`
-- [ ] Post Install Instructions: https://github.com/GSA/uswds-sf-lightning-community
+- [ ] Post Install Instructions: `https://github.com/GSA/uswds-sf-lightning-community`
 - [ ] Description: A US Web Design System Theme for Lightning Communities. https://designsystem.digital.gov/
 - [ ] Package Requirements, check both 
   - [ ] Communities or Customer Portals
@@ -60,8 +89,27 @@ Versioning on Salesforce Unmanaged Packages follows a `major.minor` convention a
 - [ ] Once completed, click Upload
 - [ ] Copy new URL and enter into INSTALLATION.md
 
-### Git workflow
+#### Create the release branch
 
+- [ ] Determine if the version is a **patch** (`#.#.#`), **minor** (`#.#.0`), or **major** (`#.0.0`) version
+- [ ] Branch off develop and use the branch name format `release-{{ version }}`.
+```
+git pull origin
+git checkout -b release-{{ version }} origin/develop
+```
+- [ ] **If there's been further work on `develop` since branching,** merge the most recent `develop` into the version branch.
+
+
+#### Merge the release into `master`
+
+- [ ] Push the version branch up to GitHub
+- [ ] Open a pull request from your release branch into `master` with the title "Release {{ version }}."
+- [ ] List the key changes in the release in the pull request description. [See the v1.0.0 pull request](https://github.com/uswds/uswds/pull/1726) for an example.
+- [ ] Have at least one team member approve the pull request
+- [ ] Once the pull request is approved, merge it into `master`.
+
+
+***
 
 Special thanks to the US Web Design System team who's [Release Process][releaseProcess] helped guide this effort.
 
