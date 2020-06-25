@@ -117,6 +117,11 @@ git checkout -b release-{{ version }} origin/develop
 - [ ] Have at least one team member review the release notes
 - [ ] Select `Publish release`
 
+#### Merge `master` back into `develop`
+- [ ] Ensure that the `develop` branch is using the latest version
+  - Note: if squashing commits, merge `release-{{ version }` into `develop`
+
+
 ***
 
 Special thanks to the US Web Design System team who's [Release Process][releaseProcess] helped guide this effort.
