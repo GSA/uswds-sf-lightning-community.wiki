@@ -110,11 +110,16 @@ git checkout -b release-{{ version }} origin/develop
 
 #### Create the release in GitHub
 
+- [ ] In the `master` branch, zip entire directory contents to build the zip package. Name package `uswds-sf-lightning-community_v{{version}}.zip`
 - [ ] In [GitHub releases](https://github.com/GSA/uswds-sf-lightning-community/releases) select `Draft a new release`
 - [ ] Add the `tag`: `v{{ version }}`
 - [ ] Use `target`: `master`
 - [ ] Add release notes to the body
   - this should be a compilation of notes from pull requests and issues that contributed to the release. Easy way to do so is `git log {last tag}..HEAD` eg `git log v1.0.0..HEAD`
+  - Sections to include
+    - Description and features. Note any bugs addressed
+    - Contributors
+    - USWDS Version
 - [ ] Have at least one team member review the release notes
 - [ ] Select `Publish release`
 
