@@ -114,7 +114,7 @@ git checkout -b release-{{ version }} origin/develop
 - [ ] Add the `tag`: `v{{ version }}`
 - [ ] Use `target`: `master`
 - [ ] Add release notes to the body
-  - this should be a compilation of notes from pull requests and issues that contributed to the release. 
+  - this should be a compilation of notes from pull requests and issues that contributed to the release. Easy way to do so is `git log {last tag}..HEAD` eg `git log v1.0.0..HEAD`
 - [ ] Have at least one team member review the release notes
 - [ ] Select `Publish release`
 
