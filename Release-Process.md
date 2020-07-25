@@ -29,7 +29,7 @@ form `major.minor.patch`, where:
   `major` version and reset `minor` and `patch` (e.g. `1.1.2` to `2.0.0`)
 
 ### What is a release?
-Technically, the release of the Web Design System core code "lives" in two
+Technically, the release of the Lightning Community Theme core code "lives" in two
 different places:
 
 1. On GitHub as a [tag][git tag] and corresponding [release][releases]
@@ -114,6 +114,7 @@ git checkout -b release-{{ version }} origin/develop
 - [ ] Add the `tag`: `v{{ version }}`
 - [ ] Use `target`: `master`
 - [ ] Add release notes to the body
+  - this should be a compilation of notes from pull requests and issues that contributed to the release. 
 - [ ] Have at least one team member review the release notes
 - [ ] Select `Publish release`
 
