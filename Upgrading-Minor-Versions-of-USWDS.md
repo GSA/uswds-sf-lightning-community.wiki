@@ -21,5 +21,6 @@ Upload each .zip into Salesforce Static Resources, overwriting previous versions
 |-----|-------|-------|
 |Name|{filename without .zip}|uswds_2_x_fonts|
 |Description|uswds {full version number}<br>{type of files in .zip} <br>{link to USWDS version}|uswds v2.10.0<br>CSS Files<br>https://github.com/uswds/uswds/releases/tag/v2.10.0|
+|Cache Control|n/a|Public|
 
  
