@@ -6,6 +6,10 @@ Experience Builder provides the ability to update and configure many options in 
   - [Colors](#colors)
   - [Images](#images)
   - [Fonts](#fonts)
+  - [Component Drop Zones](#component-drop-zones)
+    - [Shopping Cart](#shopping-cart)
+    - [Announcement Banner](#announcement-banner)
+    - [Footer Email Signup](#footer-email-signup)
   - [Theme Settings](#theme-settings)
     - [USA Banner Type](#usa-banner-type)
     - [Website/ Application Name](#website-application-name)
@@ -51,6 +55,20 @@ Use a logo with a transparent background as this image will be used in both the 
 ## Fonts
 
 Source Sans Pro is the default font across the theme.
+
+## Component Drop Zones
+
+### Shopping Cart
+
+![shopping cart zone](img/shopping_cart.png)
+
+### Announcement Banner
+
+### Footer Email Signup
+
+This drop zone can be toggled on via the [Footer Region Toggle](#footer-region-toggle)
+
+![footer email signup zone](img/footer_email_signup.png)
 
 ## Theme Settings
 
