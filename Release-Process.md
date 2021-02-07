@@ -34,6 +34,13 @@ different places:
 
 1. On GitHub as a [tag][git tag] and corresponding [release][releases]
 
+### What gets included in a release?
+
+* Update NPM dependencies for Prettier 
+```
+npm update -g
+npm install
+```
 
 ### The public API
 In most software projects, the "public API" corresponds to a single set of
