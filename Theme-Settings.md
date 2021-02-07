@@ -21,11 +21,16 @@ Experience Builder provides the ability to update and configure many options in 
     - [Footer Main Nav Menu Name](#footer-main-nav-menu-name)
     - [Footer Secondary Nav Menu Name](#footer-secondary-nav-menu-name)
     - [Footer Social Nav Menu Name](#footer-social-nav-menu-name)
-    - [Agency URL](#agency-url)
+    - [Agency Name & Agency URL](#agency-name--agency-url)
     - [Contact Center Name](#contact-center-name)
     - [Contact Center Email](#contact-center-email)
     - [Contact Center Phone](#contact-center-phone)
     - [Footer Region Toggle](#footer-region-toggle)
+    - [Identifier Type](#identifier-type)
+    - [Site Domain](#site-domain)
+    - [Second Agency Name](#second-agency-name)
+    - [Second Agency URL](#second-agency-url)
+    - [Second Agency Logo Asset Name](#second-agency-logo-asset-name)
     - [Search Component](#search-component)
     - [Global Search Box](#global-search-box)
     - [User Profile Component](#user-profile-component)
@@ -140,9 +145,9 @@ All body widths scale for smaller devices.
 
 ![footer social media menu](img/footer_social_media.png)
 
-### Agency URL
+### Agency Name & Agency URL
 
-https://mysite.gov
+![footer agency name and URL](img/footer_agency_name.png)
 
 ### Contact Center Name
 
@@ -159,6 +164,49 @@ https://mysite.gov
 ### Footer Region Toggle
 
 On
+
+### Identifier Type
+
+![footer identifier](img/footer_identifier.png)
+
+Implementation of https://designsystem.digital.gov/components/identifier/
+Default: English
+Options:
+- English
+- Spanish
+- Multi w Logo English
+- Multi w Logo Spanish
+- No Logo English
+- No Logo Spanish
+- Taxpayer Disclaimer English
+- Taxpayer Disclaimer Spanish
+
+### Site Domain
+
+URL for the given community.
+
+![footer site domain](img/footer_site_domain.png)
+
+### Second Agency Name
+
+If choosing a 'Multi' option from Identifier Type, enter name of the second agency which should be displayed.
+
+### Second Agency URL
+
+If choosing a 'Multi' option from Identifier Type, enter primary website of second agency. 
+
+### Second Agency Logo Asset Name
+
+If choosing a 'Multi' option from Identifier Type, enter API name of ContentAsset.
+
+- Once deployed, go to Files in the Salesforce app picker
+- Select Libraries from left hand pane
+- Upload new image under Asset Library folder
+- Copy the API Name of the file
+- Check "Let guest users see this asset file on public and login pages"
+- Save
+- Open Experience Builder for your community
+- In the attributes menu, paste in the image API Name
 
 ### Search Component
 
