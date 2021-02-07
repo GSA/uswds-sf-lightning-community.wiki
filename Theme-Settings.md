@@ -54,7 +54,7 @@ Source Sans Pro is the default font across the theme.
 
 ## Theme Settings
 
-In Experience Builder, the following fields are presented as configurable options in the Theme Settings menu. In many cases, turning a toggle on/off will hide or show a component drop zone on the page. 
+In Experience Builder, the following fields are presented as configurable options in the Theme Settings menu. In many cases, turning a toggle on/off will hide or show a component drop zone on the page.
 
 ### USA Banner Type
 
@@ -83,7 +83,7 @@ US Government website banner to provide verifiable information to users. Four op
 ### Custom Navigation Toggle
 
 ![header navigation menu](img/header_nav.png)
-Allows site manager to use out of the box Salesforce navigation menu styles (off) or override it (on) and use a USWDS-themed navigation bar. 
+Allows site manager to use out of the box Salesforce navigation menu styles (off) or override it (on) and use a USWDS-themed navigation bar.
 
 - Options
   - On
@@ -92,7 +92,7 @@ Allows site manager to use out of the box Salesforce navigation menu styles (off
 ### Display Login
 
 ![login](img/login.png)
-Hides or shows user profile menu component. Does not enable/disable login on the site. For instance, mysite.gov/s/login will still render. If removing the user profile menu component, it is suggested that the login page be updated. 
+Hides or shows user profile menu component. Does not enable/disable login on the site. For instance, mysite.gov/s/login will still render. If removing the user profile menu component, it is suggested that the login page be updated.
 
 - Options
   - Yes
@@ -118,7 +118,7 @@ Provides the ability to drop a custom User Profile Menu component in the place o
 ### Body Width
 
 ![body](img/body.png)
-All body widths scale for smaller devices. 
+All body widths scale for smaller devices.
 
 - Options
   - Full (100% page width)
@@ -169,9 +169,10 @@ On
 
 ![footer identifier](img/footer_identifier.png)
 
-Implementation of https://designsystem.digital.gov/components/identifier/
+Implementation of <https://designsystem.digital.gov/components/identifier/>
 Default: English
 Options:
+
 - English
 - Spanish
 - Multi w Logo English
@@ -193,7 +194,7 @@ If choosing a 'Multi' option from Identifier Type, enter name of the second agen
 
 ### Second Agency URL
 
-If choosing a 'Multi' option from Identifier Type, enter primary website of second agency. 
+If choosing a 'Multi' option from Identifier Type, enter primary website of second agency.
 
 ### Second Agency Logo Asset Name
 
