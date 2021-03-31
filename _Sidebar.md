@@ -1,3 +1,6 @@
+* [[Spotlight|Spotlight]]
+  * List and links of sites using the theme. 
+
 **For Users**
 * [[Theme Settings|Theme Settings]]
   * A guide for all theme level settings and configuration options. 
