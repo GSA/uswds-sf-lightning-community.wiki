@@ -155,6 +155,9 @@ All body widths scale for smaller devices.
 
 ### Footer Main Nav Menu Name
 
+If you are having trouble finding the Navigation Menu Name or ID, run the following query:
+```SELECT Id, DeveloperName, MasterLabel FROM NavigationLinkSet```
+
 ### Footer Secondary Nav Menu Name
 
 ![footer secondary menu](img/footer_secondary_nav.png)
