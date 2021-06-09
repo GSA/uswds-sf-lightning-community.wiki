@@ -1,111 +1,118 @@
-This is our official process for releasing new versions of code.
+# Table of contents
 
-## Table of contents
-1. [Principles](#principles)
-1. [Versioning](#versioning)
-    1. [What is a release?](#what-is-a-release)
-    1. [The public API](#the-public-api)
-1. [Release process](#release-process)
-    1. [Publishing a new release](#publishing-a-new-release)
-1. [Questions?](#questions)
-
+- [Table of contents](#table-of-contents)
+  - [Principles](#principles)
+  - [Versioning](#versioning)
+    - [The public API](#the-public-api)
+  - [Release process](#release-process)
+    - [Cadence](#cadence)
+    - [Release Pre-Steps](#release-pre-steps)
+      - [NPM Dependencies](#npm-dependencies)
+      - [README.md](#readmemd)
+      - [Prettier](#prettier)
+    - [Release Candidate](#release-candidate)
+      - [Create a Release Candidate Branch (RC)](#create-a-release-candidate-branch-rc)
+      - [Release Candidate Feedback Process](#release-candidate-feedback-process)
+    - [Create a Release](#create-a-release)
+      - [Create the release branch](#create-the-release-branch)
+      - [Merge the release into `master`](#merge-the-release-into-master)
+      - [Create the release in GitHub](#create-the-release-in-github)
+      - [Merge `master` back into `develop`](#merge-master-back-into-develop)
 
 ## Principles
+
 1. Follow well-established [versioning practices](#versioning)
 1. Provide detailed notes for each [release](#what-is-a-release)
 1. Encourage contributions and thank contributors for their hard work
 
-
 ## Versioning
+
 [Semantic versioning][semver] is a method of numbering release versions that
 aims to help users understand the implications of upgrading from one
 [release](#what-is-a-release) to another. Semantic version numbers take the
 form `major.minor.patch`, where:
 
-* Bug fixes increment the `patch` number (e.g. `1.0.0` to `1.0.1`)
-* New features increment the `minor` number and reset `patch` (e.g. `1.0.1` to
+- Bug fixes increment the `patch` number (e.g. `1.0.0` to `1.0.1`)
+- New features increment the `minor` number and reset `patch` (e.g. `1.0.1` to
   `1.1.0`)
-* Changes to the [public API](#public-api) (breaking changes) increment the
-  `major` version and reset `minor` and `patch` (e.g. `1.1.2` to `2.0.0`)
+- Changes to the [public API](#public-api) (breaking changes) increment the  `major` version and reset `minor` and `patch` (e.g. `1.1.2` to `2.0.0`)
 
-### What is a release?
-Technically, the release of the Lightning Community Theme core code "lives" in two
-different places:
+### The public API
 
-1. On GitHub as a [tag][git tag] and corresponding [release][releases]
+In most software projects, the "public API" corresponds to a single set of programming constructs, such as public classes or functions. For example, any of the following should trigger a major version increment:
 
-### What gets included in a release?
+- Removing any Aura Attributes or Design Attributes from a Theme Layout or Component
+- Upgrading to a new major version of the US Web Design System
+- Utilization of any newly released Salesforce features or functionality that are deployed three times per year. For example, the Salesforce Summer '20 release (v49) is due out in July. A new major version would be created _any_ component in this code base took advantage of the new [Override Standard Actions feature](https://releasenotes.docs.salesforce.com/en-us/summer20/release-notes/rn_networks_override_standard_actions.htm?edition=&impact=)
 
-* Update NPM dependencies for Prettier 
-```
+## Release process
+
+⚠️ In these docs, `{{ version }}` should always be replaced with the semantic version number, i.e. `1.2.1` ⚠️
+
+Creation of a Salesforce-hosted package has been discontinued. Please install from source here instead.
+
+### Cadence
+
+We aim to produce a new minor version on a quarterly basis. Should there be an influx of features or changes, we may produce new versions more frequently.
+
+### Release Pre-Steps
+
+#### NPM Dependencies
+
+```sh
 npm update -g
 npm install
 ```
 
-### The public API
-In most software projects, the "public API" corresponds to a single set of
-programming constructs, such as public classes or functions. For
-example, any of the following should trigger a major version increment:
+#### README.md
 
-* Removing any Aura Attributes or Design Attributes from a Theme Layout or Component
-* Upgrading to a new major version of the US Web Design System 
-* Utilization of any newly released Salesforce features or functionality that are deployed three times per year. For example, the Salesforce Summer '20 release (v49) is due out in July. A new major version would be created _any_ component in this code base took advantage of the new [Override Standard Actions feature](https://releasenotes.docs.salesforce.com/en-us/summer20/release-notes/rn_networks_override_standard_actions.htm?edition=&impact=)
+- Check README.md to refer to correct USWDS version
+- Update screenshots as needed
 
-## Release process
+#### Prettier
 
-### Git workflow
+- Run Prettier against all files
 
-* We have two main branches that are never deleted:
+```sh
+prettier --write .
+```
 
-    * `master` always points to the latest release
-    * `develop` contains changes being prepped for a release
+### Release Candidate
 
-* When introducing a change (feature, bug fix, etc.):
+Prior to publishing a new major or minor release, a release candidate branch shall be created and made available to the broader community for at least 3 weeks. Patch releases do not require a Release Candidate. By following a Release Candidate process, proposed changes allow teams at GSA and other users the ability to test functionality, provide feedback, and potentially fix bugs before a release is shipped.
 
-    1. Branch off `develop`:
+#### Create a Release Candidate Branch (RC)
 
-        ```sh
-        git fetch origin
-        git checkout -b feature-foo origin/develop
-        ```
+- [ ] Determine if the version is a **minor** (`#.#.0`), or **major** (`#.0.0`) version. Note, release candidates are not created for **patch** releases.
+- [ ] Determine RC number. If this is the first release candidate for a given release, it is RC1. As updates are provided, increment the RC number by 1.
+- [ ] Branch off develop and use the branch name format `{{ version }}-rc{{#}}`.
 
-    1. Name your branch pretty much anything except `master`, `develop`, or
-       with the `release-` or `hotfix-` prefix. Suggested prefixes include
-       `refactor-`, `feature-`, `docs-`, and `patch-`.
+```sh
+git pull origin
+git checkout -b {{ version }}-rc{{ # }} origin/develop
+```
 
-- [ ] Remove `src/contentassets/` folder as the metadata is currently undeployable `rm -rf src/contentassets`
-- [ ] Update `package.xml` to remove `contentassets` types from package
+- [ ] **If there's been further work on `develop` since branching,** merge the most recent `develop` into the rc branch.
 
-    1. File your pull request to merge into the `develop` branch.
+#### Release Candidate Feedback Process
 
-### Publishing a new release
+Feedback should be gathered in Github issues. Where appropriate, update code and create new RC for testing.
 
-⚠️ In these docs, `{{ version }}` should always be replaced with the semantic version number, i.e. `1.2.1` ⚠️
+If no major issues arise and the three week period has passed, move onto creating a Release.
 
-#### Salesforce Package Workflow
-Versioning on Salesforce Unmanaged Packages follows a `major.minor` convention and does not support `patch`. As such, the downloadable package available from Salesforce will stay current with the minor version released here in GitHub. 
-
-- [ ] Version Name: `USWDS Lightning Community`
-- [ ] Version Number: {see notes above}
-- [ ] Release Notes: `https://github.com/GSA/uswds-sf-lightning-community/releases`
-- [ ] Post Install Instructions: `https://github.com/GSA/uswds-sf-lightning-community`
-- [ ] Description: A US Web Design System Theme for Lightning Communities. https://designsystem.digital.gov/
-- [ ] Package Requirements, check both 
-  - [ ] Communities or Customer Portals
-  - [ ] Lightning Community Template
-- [ ] Once completed, click Upload
-- [ ] Copy new URL and enter into INSTALLATION.md
+### Create a Release
 
 #### Create the release branch
 
 - [ ] Determine if the version is a **patch** (`#.#.#`), **minor** (`#.#.0`), or **major** (`#.0.0`) version
 - [ ] Branch off develop and use the branch name format `release-{{ version }}`.
-```
+
+```sh
 git pull origin
 git checkout -b release-{{ version }} origin/develop
 ```
-- [ ] **If there's been further work on `develop` since branching,** merge the most recent `develop` into the version branch.
 
+- [ ] **If there's been further work on `develop` since branching,** merge the most recent `develop` into the version branch.
 
 #### Merge the release into `master`
 
@@ -131,9 +138,9 @@ git checkout -b release-{{ version }} origin/develop
 - [ ] Select `Publish release`
 
 #### Merge `master` back into `develop`
+
 - [ ] Ensure that the `develop` branch is using the latest version `git checkout develop` `git pull`
   - Note: if squashing commits, merge `release-{{ version }` into `develop`
-
 
 ***
 
