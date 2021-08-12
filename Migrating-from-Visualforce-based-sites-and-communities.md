@@ -1,0 +1,1 @@
+A collection of lessons learned and procedural guides for migrating from legacy Salesforce communities/ portal products to Lightning Communities (Aura).
