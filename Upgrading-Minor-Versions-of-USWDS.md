@@ -1,6 +1,6 @@
 **As of uswds v2.10.0**
 
-Salesforce has a 5mb limit on static resources. As the size of the USWDS has grown, it is necessary to remove any files which may create bloat or are duplicative. 
+Salesforce has a 5mb limit on static resources. As the size of the USWDS has grown, it is necessary to remove any files which may create bloat or are duplicative. Woff2 fonts were removed as greater cross-browser support exists for ttf and woff fonts. This will be reexamined over time.
 
 
 ```sh
