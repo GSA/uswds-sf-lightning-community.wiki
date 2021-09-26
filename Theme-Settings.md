@@ -14,6 +14,7 @@ Experience Builder provides the ability to update and configure many options in 
     - [USA Banner Type](#usa-banner-type)
     - [Website/ Application Name](#website-application-name)
     - [Path to home page](#path-to-home-page)
+    - [Logo Type](#logo-type)
     - [Header Secondary Nav Menu Name](#header-secondary-nav-menu-name)
     - [Custom Navigation Toggle](#custom-navigation-toggle)
     - [Display Login](#display-login)
@@ -47,7 +48,7 @@ The theme ships with a GSA-specific branding set. Rather than modifying the exis
 
 ## Images
 
-Use a logo with a transparent background as this image will be used in both the header and footer of the site.
+By and large, a logo with a transparent background is best. However, due to the heavy contrast between the header (white) and identifier (black), it may be necessary to upload an image with a white background.
 
 ![header logo](img/header_logo.png)
 ![footer logo](img/footer_logo.png)
@@ -81,7 +82,7 @@ In Experience Builder, the following fields are presented as configurable option
 US Government website banner to provide verifiable information to users. Four options available depending on the type of site.
 
 - Options
-  - Gov English
+  - Gov English (default)
   - Gov Spanish
   - Mil English
   - Mil Spanish
@@ -93,6 +94,18 @@ US Government website banner to provide verifiable information to users. Four op
 ### Path to home page
 
 /s
+
+### Logo Type
+
+Most government agency logos have a 1:1 aspect ratio. However, there are agencies or initiatives which produce rectangular logos where the name is included. In that case, the "Website/ Application Name" does not need to be displayed and should be hidden. For example:
+
+![login.gov logo](img/login-gov-logo.svg)
+
+**Note**, review [Images](#images) guidance for specifics about background colors and aspect ratios.
+
+- Options
+  - Square (default)
+  - Wide
 
 ### Header Secondary Nav Menu Name
 
@@ -156,7 +169,7 @@ All body widths scale for smaller devices.
 ### Footer Main Nav Menu Name
 
 If you are having trouble finding the Navigation Menu Name or ID, run the following query:
-```SELECT Id, DeveloperName, MasterLabel FROM NavigationLinkSet```
+`SELECT Id, DeveloperName, MasterLabel FROM NavigationLinkSet`
 
 ### Footer Secondary Nav Menu Name
 
