@@ -30,6 +30,7 @@ Experience Builder provides the ability to update and configure many options in 
     - [Contact Center Name](#contact-center-name)
     - [Contact Center Email](#contact-center-email)
     - [Contact Center Phone](#contact-center-phone)
+    - [Contact Center URL & Contact Center Link Text](#contact-center-url--contact-center-link-text)
     - [Footer Region Toggle](#footer-region-toggle)
     - [Identifier Type](#identifier-type)
     - [Site Domain](#site-domain)
@@ -69,7 +70,7 @@ Source Sans Pro is the default font across the theme.
 
 This drop zone can be toggled on via the [Footer Region Toggle](#footer-region-toggle)
 
-![footer email signup zone](img/footer_email_signup.png)
+![footer email signup zone](img/footer_drop_zone.png)
 
 ## Theme Settings
 
@@ -195,9 +196,15 @@ If you are having trouble finding the Navigation Menu Name or ID, run the follow
 
 ![footer contact center phone](img/footer_contact_phone.png)
 
+### Contact Center URL & Contact Center Link Text
+
+![footer contact center web link](img/footer_contact_link.png)
+
 ### Footer Region Toggle
 
-On
+Turning on the Footer Region Toggle opens up space on the left side of the footer where a component can be placed. **Note** the due to the background color of the footer, the outlining of the zone may be difficult to identify. The image below used a CSS override to make it more obvious.
+
+![footer email signup zone](img/footer_drop_zone.png)
 
 ### Identifier Type
 
