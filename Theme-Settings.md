@@ -143,6 +143,8 @@ Provides the ability to drop a custom User Profile Menu component in the place o
 
 ![search](img/search.png)
 
+If you choose not to display search on your site (you should), toggling the Custom Search to "On" and then not dropping a component into the drop zone will effectively hide the search box from your users. It will not prevent folks from going to /search though.
+
 - Options
   - On
   - Off
