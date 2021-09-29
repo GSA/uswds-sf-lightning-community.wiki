@@ -128,6 +128,7 @@ git checkout -b release-{{ version }} origin/develop
 
 `zip -r uswds-sf-lightning-community_v{{version}}.zip .github/ .tours/ examples/ img/ src/ .gitignore CODE_OF_CONDUCT.md INSTALLATION.md LICENSE.md npm-shrinkwrap.json package-lock.json package.json README.md`
 
+- [ ] Generate SHA256 of zip package `shasum --algorithm 256 ~/pathToZip`
 - [ ] In [GitHub releases](https://github.com/GSA/uswds-sf-lightning-community/releases) select `Draft a new release`
 - [ ] Add the `tag`: `v{{ version }}`
 - [ ] Use `target`: `master`
