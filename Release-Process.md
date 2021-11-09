@@ -64,6 +64,10 @@ npm update -g
 npm install
 ```
 
+#### Theme Definition
+
+- Update the version number listed in the Community Theme Definition `src/communityThemeDefinitions/USWDS_Lightning_Community.communityThemeDefinition`
+-     `<masterLabel>USWDS {{version}}</masterLabel>`
 #### README.md
 
 - Check README.md to refer to correct USWDS version
@@ -76,6 +80,10 @@ npm install
 ```sh
 prettier --write .
 ```
+
+#### Commit Changes and Push
+
+- Recent changes to readme.md, communityThemeDefinition, and any updates from Prettier should be committed and pushed.
 
 ### Release Candidate
 
