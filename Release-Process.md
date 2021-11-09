@@ -8,6 +8,7 @@
     - [Cadence](#cadence)
     - [Release Pre-Steps](#release-pre-steps)
       - [NPM Dependencies](#npm-dependencies)
+      - [Theme Definition](#theme-definition)
       - [README.md](#readmemd)
       - [Prettier](#prettier)
     - [Release Candidate](#release-candidate)
@@ -68,6 +69,7 @@ npm install
 
 - Update the version number listed in the Community Theme Definition `src/communityThemeDefinitions/USWDS_Lightning_Community.communityThemeDefinition`
 -     `<masterLabel>USWDS {{version}}</masterLabel>`
+
 #### README.md
 
 - Check README.md to refer to correct USWDS version
