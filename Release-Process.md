@@ -1,23 +1,24 @@
-# Table of contents
+# Release Process
 
-- [Table of contents](#table-of-contents)
+- [Release Process](#release-process)
   - [Principles](#principles)
   - [Versioning](#versioning)
-    - [The public API](#the-public-api)
-  - [Release process](#release-process)
+    - [The Public API](#the-public-api)
+  - [Release process](#release-process-1)
     - [Cadence](#cadence)
     - [Release Pre-Steps](#release-pre-steps)
       - [NPM Dependencies](#npm-dependencies)
       - [Theme Definition](#theme-definition)
       - [README.md](#readmemd)
       - [Prettier](#prettier)
+      - [Commit Changes and Push](#commit-changes-and-push)
     - [Release Candidate](#release-candidate)
       - [Create a Release Candidate Branch (RC)](#create-a-release-candidate-branch-rc)
       - [Release Candidate Feedback Process](#release-candidate-feedback-process)
     - [Create a Release](#create-a-release)
-      - [Create the release branch](#create-the-release-branch)
-      - [Merge the release into `master`](#merge-the-release-into-master)
-      - [Create the release in GitHub](#create-the-release-in-github)
+      - [Create the Release Branch](#create-the-release-branch)
+      - [Merge the Release into `master`](#merge-the-release-into-master)
+      - [Create the Release in GitHub](#create-the-release-in-github)
       - [Merge `master` back into `develop`](#merge-master-back-into-develop)
 
 ## Principles
@@ -36,9 +37,9 @@ form `major.minor.patch`, where:
 - Bug fixes increment the `patch` number (e.g. `1.0.0` to `1.0.1`)
 - New features increment the `minor` number and reset `patch` (e.g. `1.0.1` to
   `1.1.0`)
-- Changes to the [public API](#public-api) (breaking changes) increment the  `major` version and reset `minor` and `patch` (e.g. `1.1.2` to `2.0.0`)
+- Changes to the [public API](#public-api) (breaking changes) increment the `major` version and reset `minor` and `patch` (e.g. `1.1.2` to `2.0.0`)
 
-### The public API
+### The Public API
 
 In most software projects, the "public API" corresponds to a single set of programming constructs, such as public classes or functions. For example, any of the following should trigger a major version increment:
 
@@ -68,7 +69,7 @@ npm install
 #### Theme Definition
 
 - Update the version number listed in the Community Theme Definition `src/communityThemeDefinitions/USWDS_Lightning_Community.communityThemeDefinition`
--     `<masterLabel>USWDS {{version}}</masterLabel>`
+- `<masterLabel>USWDS {{version}}</masterLabel>`
 
 #### README.md
 
@@ -112,7 +113,7 @@ If no major issues arise and the three week period has passed, move onto creatin
 
 ### Create a Release
 
-#### Create the release branch
+#### Create the Release Branch
 
 - [ ] Determine if the version is a **patch** (`#.#.#`), **minor** (`#.#.0`), or **major** (`#.0.0`) version
 - [ ] Branch off develop and use the branch name format `release-{{ version }}`.
@@ -124,7 +125,7 @@ git checkout -b release-{{ version }} origin/develop
 
 - [ ] **If there's been further work on `develop` since branching,** merge the most recent `develop` into the version branch.
 
-#### Merge the release into `master`
+#### Merge the Release into `master`
 
 - [ ] Push the version branch up to GitHub
 - [ ] Open a pull request from your release branch into `master` with the title "Release {{ version }}."
@@ -132,7 +133,7 @@ git checkout -b release-{{ version }} origin/develop
 - [ ] Have at least one team member approve the pull request
 - [ ] Once the pull request is approved, merge it into `master`.
 
-#### Create the release in GitHub
+#### Create the Release in GitHub
 
 - [ ] In the `master` branch, zip entire directory contents to build the zip package. Name package `uswds-sf-lightning-community_v{{version}}.zip`
 
@@ -148,6 +149,9 @@ git checkout -b release-{{ version }} origin/develop
     - Description and features. Note any bugs addressed
     - Contributors
     - USWDS Version
+- [ ] Create Website Manager-focused notes for the release. These notes should include the following:
+  - Release Number
+  - Features that are site manager facing
 - [ ] Have at least one team member review the release notes
 - [ ] Select `Publish release`
 
@@ -156,9 +160,9 @@ git checkout -b release-{{ version }} origin/develop
 - [ ] Ensure that the `develop` branch is using the latest version `git checkout develop` `git pull`
   - Note: if squashing commits, merge `release-{{ version }` into `develop`
 
-***
+---
 
-Special thanks to the US Web Design System team who's [Release Process][releaseProcess] helped guide this effort.
+Special thanks to the US Web Design System team who's [Release Process][releaseprocess] helped guide this effort.
 
-[releaseProcess]: https://github.com/uswds/uswds/wiki/Release-process
+[releaseprocess]: https://github.com/uswds/uswds/wiki/Release-process
 [semver]: http://semver.org/
