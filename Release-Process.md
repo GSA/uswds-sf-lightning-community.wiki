@@ -17,9 +17,9 @@
       - [Release Candidate Feedback Process](#release-candidate-feedback-process)
     - [Create a Release](#create-a-release)
       - [Create the Release Branch](#create-the-release-branch)
-      - [Merge the Release into `master`](#merge-the-release-into-master)
+      - [Merge the Release into `main`](#merge-the-release-into-main)
       - [Create the Release in GitHub](#create-the-release-in-github)
-      - [Merge `master` back into `develop`](#merge-master-back-into-develop)
+      - [Merge `main` back into `develop`](#merge-main-back-into-develop)
 
 ## Principles
 
@@ -65,6 +65,8 @@ We aim to produce a new minor version on a quarterly basis. Should there be an i
 npm update -g
 npm install
 ```
+
+- [ ] Output from NPM shoudl indicate if there are any vulnerabilities. Note this in the log as it will be used in the release notes.
 
 #### Theme Definition
 
@@ -125,24 +127,25 @@ git checkout -b release-{{ version }} origin/develop
 
 - [ ] **If there's been further work on `develop` since branching,** merge the most recent `develop` into the version branch.
 
-#### Merge the Release into `master`
+#### Merge the Release into `main`
 
-- [ ] Push the version branch up to GitHub
-- [ ] Open a pull request from your release branch into `master` with the title "Release {{ version }}."
+- [ ] Push the version branch up to GitHub `git push origin release-{{version}}`
+- [ ] Open a pull request from your release branch into `main` with the title "Release {{ version }}."
 - [ ] List the key changes in the release in the pull request description. [See the v1.0.0 pull request](https://github.com/uswds/uswds/pull/1726) for an example.
 - [ ] Have at least one team member approve the pull request
-- [ ] Once the pull request is approved, merge it into `master`.
+- [ ] Once the pull request is approved, merge it into `main` via "Rebase and Merge".
 
 #### Create the Release in GitHub
 
-- [ ] In the `master` branch, zip entire directory contents to build the zip package. Name package `uswds-sf-lightning-community_v{{version}}.zip`
+- [ ] Checkout the `main` branch and fetch latest merge from origin `git pull origin main`
+- [ ] With the `main` branch checked out, zip entire directory contents to build the zip package. This commmand should be run from project root. Name package `uswds-sf-lightning-community_v{{version}}.zip`
 
-`zip -r uswds-sf-lightning-community_v{{version}}.zip .github/ .tours/ examples/ img/ src/ .gitignore CODE_OF_CONDUCT.md INSTALLATION.md LICENSE.md npm-shrinkwrap.json package-lock.json package.json README.md`
+`zip -r uswds-sf-lightning-community_v{{version}}.zip .github/ .tours/ examples/ img/ src/ .gitignore .prettierrc CODE_OF_CONDUCT.md CONTRIBUTING.md INSTALLATION.md LICENSE.md npm-shrinkwrap.json package-lock.json package.json README.md`
 
 - [ ] Generate SHA256 of zip package `shasum --algorithm 256 ~/pathToZip`
 - [ ] In [GitHub releases](https://github.com/GSA/uswds-sf-lightning-community/releases) select `Draft a new release`
 - [ ] Add the `tag`: `v{{ version }}`
-- [ ] Use `target`: `master`
+- [ ] Use `target`: `main`
 - [ ] Add release notes to the body
   - this should be a compilation of notes from pull requests and issues that contributed to the release. Easy way to do so is `git log {last tag}..HEAD` eg `git log v1.0.0..HEAD`
   - Sections to include
@@ -155,8 +158,9 @@ git checkout -b release-{{ version }} origin/develop
 - [ ] Have at least one team member review the release notes
 - [ ] Select `Publish release`
 
-#### Merge `master` back into `develop`
+#### Merge `main` back into `develop`
 
+- [ ] Open pull request from `main` to `develop`, Rebase and Merge
 - [ ] Ensure that the `develop` branch is using the latest version `git checkout develop` `git pull`
   - Note: if squashing commits, merge `release-{{ version }` into `develop`
 
