@@ -59,6 +59,13 @@ We aim to produce a new minor version on a quarterly basis. Should there be an i
 
 ### Release Pre-Steps
 
+Set local `$releaseVersion` variable to the new semantic version number. Wherever possible, this release process aims to use the local variable as a means for preventing errors. 
+
+```sh
+releaseVersion=x.x.x
+echo $releaseVersion
+```
+
 #### NPM Dependencies
 
 ```sh
@@ -66,7 +73,7 @@ npm update -g
 npm install
 ```
 
-- [ ] Output from NPM shoudl indicate if there are any vulnerabilities. Note this in the log as it will be used in the release notes.
+- [ ] Output from NPM should indicate if there are any vulnerabilities. Note this in the log as it will be used in the release notes.
 
 #### Theme Definition
 
@@ -102,7 +109,7 @@ Prior to publishing a new major or minor release, a release candidate branch sha
 
 ```sh
 git pull origin
-git checkout -b {{ version }}-rc{{ # }} origin/develop
+git checkout -b $releaseVersion-rc{{ # }} origin/develop
 ```
 
 - [ ] **If there's been further work on `develop` since branching,** merge the most recent `develop` into the rc branch.
@@ -122,14 +129,14 @@ If no major issues arise and the three week period has passed, move onto creatin
 
 ```sh
 git pull origin
-git checkout -b release-{{ version }} origin/develop
+git checkout -b release-$releaseVersion origin/develop
 ```
 
 - [ ] **If there's been further work on `develop` since branching,** merge the most recent `develop` into the version branch.
 
 #### Merge the Release into `main`
 
-- [ ] Push the version branch up to GitHub `git push origin release-{{version}}`
+- [ ] Push the version branch up to GitHub `git push origin release-$releaseVersion`
 - [ ] Open a pull request from your release branch into `main` with the title "Release {{ version }}."
 - [ ] List the key changes in the release in the pull request description. [See the v1.0.0 pull request](https://github.com/uswds/uswds/pull/1726) for an example.
 - [ ] Have at least one team member approve the pull request
@@ -140,9 +147,9 @@ git checkout -b release-{{ version }} origin/develop
 - [ ] Checkout the `main` branch and fetch latest merge from origin `git pull origin main`
 - [ ] With the `main` branch checked out, zip entire directory contents to build the zip package. This commmand should be run from project root. Name package `uswds-sf-lightning-community_v{{version}}.zip`
 
-`zip -r uswds-sf-lightning-community_v{{version}}.zip .github/ .tours/ examples/ img/ src/ .gitignore .prettierrc CODE_OF_CONDUCT.md CONTRIBUTING.md INSTALLATION.md LICENSE.md npm-shrinkwrap.json package-lock.json package.json README.md`
+`zip -r uswds-sf-lightning-community_v$releaseVersion.zip .github/ .tours/ examples/ img/ src/ .gitignore .prettierrc CODE_OF_CONDUCT.md CONTRIBUTING.md INSTALLATION.md LICENSE.md npm-shrinkwrap.json package-lock.json package.json README.md`
 
-- [ ] Generate SHA256 of zip package `shasum --algorithm 256 ~/pathToZip`
+- [ ] Generate SHA256 of zip package `shasum --algorithm 256 uswds-sf-lightning-community_v$releaseVersion.zip`
 - [ ] In [GitHub releases](https://github.com/GSA/uswds-sf-lightning-community/releases) select `Draft a new release`
 - [ ] Add the `tag`: `v{{ version }}`
 - [ ] Use `target`: `main`
