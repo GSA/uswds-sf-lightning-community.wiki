@@ -15,4 +15,17 @@ Upload resulting .zip into Salesforce Static Resources, overwriting previous ver
 |Description|uswds {full version number}<br>{link to USWDS version}|uswds v2.10.0<br>CSS Files<br>https://github.com/uswds/uswds/releases/tag/v2.10.0|
 |Cache Control|n/a|Public|
 
+## As of USWDS v3
+
+```sh
+zip -r uswds_3_x.zip assets/uswds/css/*.css* scss/ assets/uswds/fonts/*/*.ttf assets/uswds/fonts/*/*.woff assets/uswds/img/ assets/uswds/js/*.min.js*
+```
+
+Upload resulting .zip into Salesforce Static Resources, overwriting previous versions. 
+
+|Field|Pattern|Example|
+|-----|-------|-------|
+|Name|{filename without .zip}|uswds_3_x|
+|Description|uswds {full version number}<br>{link to USWDS version}|uswds v3.1.0<br>CSS Files<br>https://github.com/uswds/uswds/releases/tag/v3.1.0|
+|Cache Control|n/a|Public|
  
