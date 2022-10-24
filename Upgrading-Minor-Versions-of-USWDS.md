@@ -15,6 +15,10 @@ Upload resulting .zip into Salesforce Static Resources, overwriting previous ver
 |Description|uswds {full version number}<br>{link to USWDS version}|uswds v2.10.0<br>CSS Files<br>https://github.com/uswds/uswds/releases/tag/v2.10.0|
 |Cache Control|n/a|Public|
 
+`sfdx force:mdapi:retrieve -r newmdapi/ -k src/package.xml --unzip -u {username}`
+
+- move updated 2_x static resource and meta-xml file into staticresources folder within `src/`
+
 ## As of USWDS v3
 
 ```sh
