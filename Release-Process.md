@@ -151,7 +151,7 @@ git checkout -b release-$releaseVersion origin/develop
 - [ ] Checkout the `main` branch and fetch latest merge from origin `git pull origin main`
 - [ ] With the `main` branch checked out, zip entire directory contents to build the zip package. This commmand should be run from project root. Name package `uswds-sf-lightning-community_v{{version}}.zip`
 
-`zip -r uswds-sf-lightning-community_v$releaseVersion.zip .github/ .tours/ examples/ img/ src/ .gitignore .prettierrc CODE_OF_CONDUCT.md CONTRIBUTING.md INSTALLATION.md LICENSE.md npm-shrinkwrap.json package-lock.json package.json README.md`
+`zip -r uswds-sf-lightning-community_v$releaseVersion.zip .github/ .tours/ .vscode/ examples/ img/ src/ test/ .forceignore .gitignore .npmrc .nvmrc .prettierignore .prettierrc CODE_OF_CONDUCT.md CONTRIBUTING.md INSTALLATION.md LICENSE.md package.json package-lock.json README.md sfdx-project.json`
 
 - [ ] Generate SHA256 of zip package `shasum --algorithm 256 uswds-sf-lightning-community_v$releaseVersion.zip`
 - [ ] In [GitHub releases](https://github.com/GSA/uswds-sf-lightning-community/releases) select `Draft a new release`
