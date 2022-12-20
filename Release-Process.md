@@ -75,6 +75,10 @@ npm install
 
 - [ ] Output from NPM should indicate if there are any vulnerabilities. Note this in the log as it will be used in the release notes.
 
+> ## Dependencies and security
+> 0 vulnerabilities in regular dependencies
+> 0 high vulnerabilities in devDependencies (development dependencies)
+
 #### Theme Definition
 
 - Update the version number listed in the Community Theme Definition `src/communityThemeDefinitions/USWDS_Lightning_Community.communityThemeDefinition`
