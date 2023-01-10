@@ -175,6 +175,9 @@ git checkout -b release-$releaseVersion origin/develop
 - [ ] Ensure that the `develop` branch is using the latest version `git checkout develop` `git pull`
   - Note: if squashing commits, merge `release-{{ version }` into `develop`
 
+## Post Release
+
+Email [interested parties](https://docs.google.com/spreadsheets/d/1PBxY23Eib-h-pvXf4_ZpQfu0Deueq1SxAUTOc1VtXGw/edit#gid=0) that the release is live.
 ---
 
 Special thanks to the US Web Design System team who's [Release Process][releaseprocess] helped guide this effort.
