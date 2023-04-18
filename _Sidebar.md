@@ -12,7 +12,7 @@
 * [[Release Process|Release Process]]
 * [[Testing Instructions|Testing Instructions]]
 * Theme Updates/ Upgrades
-  * [[USWDS Demo Theme Updates|USWDS Demo Theme Updates]]
+  * [[USWDS Theme Demo Updates|uswds theme demo updates]]
   * [[Update Theme Definition|Update Theme Definition]]
   * [[Upgrading Minor Versions of USWDS|Upgrading Minor Versions of USWDS]]
 
