@@ -71,6 +71,7 @@ echo $releaseVersion
 ```sh
 npm update -g
 npm install
+sfdx update
 ```
 
 - [ ] Output from NPM should indicate if there are any vulnerabilities. Note this in the log as it will be used in the release notes.
